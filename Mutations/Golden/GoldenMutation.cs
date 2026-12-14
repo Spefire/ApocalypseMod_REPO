@@ -4,16 +4,8 @@ using UnityEngine;
 
 internal static class GoldenMutation
 {
-    private const float HealthMultiplier = 1.5f;
+    public const float HealthMultiplier = 1.5f;
     private const float DropHeight = 0.5f;
-
-    public static void Apply(EnemyParent parent)
-    {
-        EnemyHealth health = parent.GetComponentInChildren<EnemyHealth>(true);
-
-        if (health != null)
-            health.health = Mathf.RoundToInt(health.health * HealthMultiplier);
-    }
 
     // Drops one extra valuable, one tier above the vanilla one, when the enemy dies.
     public static void DropBonus(EnemyParent parent)
@@ -58,7 +50,7 @@ internal static class GoldenDropPatch
 
         EnemyMutation mutation = __instance.GetComponent<EnemyMutation>();
 
-        if (mutation == null || mutation.Type != MutationType.Golden || mutation.BonusDropped)
+        if (mutation == null || !mutation.Has(MutationType.Golden) || mutation.BonusDropped)
             return;
 
         GoldenMutation.DropBonus(__instance);

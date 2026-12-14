@@ -11,18 +11,20 @@ Make R.E.P.O. more complex but **fun and chaotic** (casual tone): dangers are sp
 - Fully independent from RPGSkillsMod (compatible, no dependency).
 - Every player is expected to have the mod, but only the **host is required**: the host decides and simulates, modded clients get visuals via RPC.
 - Balance values are code constants (see conventions). Presets (Casual / Chaos) only if really needed.
-- English everywhere; French localization is a later milestone (see `Localization.cs` in RPGSkillsMod for the pattern).
+- English everywhere; French localization is limited to the mutation names (`Localization.cs`, `Loc.Tr`, same pattern as RPGSkillsMod).
 
-## Current state: v0.1.0 (prototype, builds, NOT tested in game)
+## Current state: v0.2.0 (prototype, builds, NOT tested in game)
 Implemented in `Mutations/`:
-- `MutationDirector` + patches on `EnemyParent.Awake` (adds `EnemyMutation` and `MutationRelay`) and `EnemyParent.SpawnRPC` (host rolls once per enemy, 25%, uniform among the pool, re-syncs on every respawn).
-- `MutationRelay`: host -> modded players RPC `SetMutationRPC`. `MutationNamePatch` (prefix on `ItemInfoUI.ItemInfoText`, enemy case) appends "(MUTATION)" to the enemy name shown when grabbing it, found via `PhysGrabber.grabbedPhysGrabObject`.
+- `MutationType` is a `[Flags]` enum: an enemy carries one mutation, or two for an elite (20% of mutated enemies; Giant and Mini exclusive). `MutationInfo` holds the weighted roll (Fast 3, Regenerating 2, Golden 1, Giant 2, Mini 2), the combined health/speed/scale multipliers and the (translated) labels.
+- `MutationDirector` + patches on `EnemyParent.Awake` (adds `EnemyMutation` and `MutationRelay`) and `EnemyParent.SpawnRPC` (host rolls once per enemy, 25%, re-syncs the mutation mask on every respawn).
+- `MutationRelay`: host -> modded players RPC `SetMutationRPC` (mask; the host receives it too), which also calls `EnemyMutation.ApplyScale`. `MutationNamePatch` (prefix on `ItemInfoUI.ItemInfoText`, enemy case) appends "(MUTATION)" or "(MUT/MUT)" to the enemy name shown when grabbing it, found via `PhysGrabber.grabbedPhysGrabObject`.
+- **Giant / Mini**: `EnemyMutation.ApplyScale` multiplies the local scale of the `Enemy` and `EnemyRigidbody` transforms (original scales are remembered); health is scaled once at roll. Mini also gets a speed multiplier through the Fast patches.
 - **Fast**: prefixes on `EnemyNavMeshAgent.OverrideAgent` / `UpdateAgent` multiply speed and acceleration by 1.5.
 - **Regenerating**: host heals 4% max health per second via `EnemyHealth.Heal` (capped, only while alive and active).
-- **Golden**: `EnemyHealth.health` x1.5 at roll; postfix on `EnemyParent.Despawn` spawns one extra valuable (tier above vanilla) on death, mirroring the vanilla drop conditions.
+- **Golden**: `EnemyHealth.health` x1.5 at roll (through `MutationInfo.HealthMultiplier`); postfix on `EnemyParent.Despawn` spawns one extra valuable (tier above vanilla) on death, mirroring the vanilla drop conditions.
 - `ModNetwork` (player property announce, `HasMod`, `RpcToModdedPlayers`), `package.ps1`, wiki/README/CHANGELOG, placeholder `icon.png` (replace it).
 
-### First thing to do next: in-game verification of v0.1.0
+### First thing to do next: in-game verification of v0.1.0 and v0.2.0
 Use `DebugMode = true` (every enemy mutated) and check, in solo then with a friend (host with mod, client with and without mod):
 - [ ] The mod loads, no Harmony patch error in the BepInEx log (patch targets were verified by decompiling, but never run).
 - [ ] Grab UI name: "Name (MUTATION)" shows when grabbing a mutated enemy (including with a modded client), fits on screen at font size 30, vanilla name unchanged for non-mutated enemies; the prefix finds the enemy through `PhysGrabber.grabbedPhysGrabObject` (internal, via `Traverse`).
@@ -31,15 +33,15 @@ Use `DebugMode = true` (every enemy mutated) and check, in solo then with a frie
 - [ ] Golden: extra valuable drops exactly once per death (guard: `EnemyMutation.BonusDropped`, reset at each spawn), only when the vanilla drop conditions hold (`valuableSpawnTimer > 0`), correct position/tier.
 - [ ] Late joiners miss mutations already sent (RPC is sent at each respawn only): acceptable or add a resync on join.
 - [ ] Enemies that should not mutate (multi-part, bosses, special spawners): decide an exclusion list.
+- [ ] Giant / Mini (new in 0.2.0): the scale is applied to the `Enemy` and `EnemyRigidbody` transforms because the prefab hierarchy was not inspected. Check that the visuals and hitbox really resize on several enemy types, that Mini does not float / Giant does not sink (the rigidbody pivot is scaled too), that navigation and attacks still work. Fallback: scale only the visual child (add a hierarchy dump in `DebugMode` to find it).
+- [ ] Elites: "Name (A/B)" fits on screen at font size 30; stacked effects (e.g. Mini + Fast) feel fair; French names display with accents (`Loc`, game set to French).
 
 ## Roadmap
 
 ### v0.2 - More mutations (host-side, low risk)
+Done in 0.2.0: Giant / Mini, weights and elites (second mutation), French localization of the mutation names.
 - [ ] **Explosive**: fireworks/explosion on death. `ParticleScriptExplosion.Spawn(position, size, damage, enemyDamage, ...)` needs an instance with an `explosionPreset` (none guaranteed in the scene); alternative proven in RPGSkillsMod `KaboumRelay`: `PhotonNetwork.InstantiateRoomObject("Items/Item Grenade Explosive", ...)`, `ItemGrenade.tickTime = 0`, `ItemToggle.ToggleItem(...)` (needs a non-null activator: check). Keep damage low (casual).
-- [ ] **Giant / Mini**: visual scale needs an RPC like RPGSkillsMod `PlayerScaleRelay`; scale the mesh only, not the navmesh agent/colliders. Mini could also be faster/fragile.
-- [ ] Per-mutation weights and optional second mutation on rare "elite" enemies.
 - [ ] Colored outline/tint instead of (or in addition to) text; HUD/chat announcement with `SemiFunc.UIFocusText(message, color, flashColor, time)` the first time a mutation is seen.
-- [ ] French localization (`Loc` helper following the game's language).
 
 ### v0.3 - Apocalyptic events (one per level, announced on screen)
 Announce with `SemiFunc.UIBigMessage(message, emoji, size, colorMain, colorFlash)`. Host picks the event from the level seed and broadcasts it through a `*Relay`.

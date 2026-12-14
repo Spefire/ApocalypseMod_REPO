@@ -37,5 +37,6 @@ internal class MutationRelay : MonoBehaviour
             return;
 
         mutation.Type = type;
+        mutation.ApplyScale();
     }
 }

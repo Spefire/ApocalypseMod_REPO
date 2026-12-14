@@ -8,7 +8,7 @@ internal static class FastMutation
     {
         EnemyMutation mutation = agent.GetComponentInParent<EnemyMutation>();
 
-        return mutation != null && mutation.Type == MutationType.Fast ? SpeedMultiplier : 1f;
+        return mutation != null ? MutationInfo.SpeedMultiplier(mutation.Type) : 1f;
     }
 }
 

@@ -8,7 +8,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string ModGUID = "com.spefire.apocalypsemod";
     public const string ModName = "ApocalypseMod";
-    public const string ModVersion = "0.1.0";
+    public const string ModVersion = "0.2.0";
 
     public static ConfigEntry<bool> EnableMod;
     public static ConfigEntry<bool> DebugMode;
