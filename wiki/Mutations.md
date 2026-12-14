@@ -17,3 +17,7 @@ The weight is the relative chance of a mutation being picked.
 A mutated enemy has a 20% chance to be an elite and carry a second mutation, shown as "Gnome (FAST/GOLD.)". Effects stack (an elite Mini/Fast moves x1.875 faster). Giant and Mini never combine.
 
 `DebugMode` mutates every enemy.
+
+## Configuration
+
+Only the host's config matters. `EnableMutations` turns every mutation off; `Fast`, `Regenerating`, `Golden`, `Giant` and `Mini` turn each one off individually. Disabled mutations are never picked, including for elites.

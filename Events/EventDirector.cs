@@ -1,4 +1,5 @@
 using HarmonyLib;
+using System.Collections.Generic;
 using UnityEngine;
 
 internal static class EventDirector
@@ -34,8 +35,22 @@ internal static class EventDirector
         if (Plugin.DebugAllow && Plugin.DebugEvent.Value != EventType.None)
             return Plugin.DebugEvent.Value;
 
+        List<EventType> enabled = new List<EventType>();
+
+        if (Plugin.EnableEvents.Value)
+        {
+            foreach (EventType type in EventInfo.All)
+            {
+                if (Plugin.EventToggles[type].Value)
+                    enabled.Add(type);
+            }
+        }
+
+        if (enabled.Count == 0)
+            return EventType.None;
+
         if (Plugin.DebugAllow || Random.value < EventInfo.ChancePerLevel)
-            return EventInfo.All[Random.Range(0, EventInfo.All.Length)];
+            return enabled[Random.Range(0, enabled.Count)];
 
         return EventType.None;
     }

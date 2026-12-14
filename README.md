@@ -42,7 +42,9 @@ Install **ApocalypseMod** with your mod manager; BepInEx is installed automatica
 
 ## Configuration
 
-`EnableMod` turns the mod off; `DebugMode` mutates every enemy and triggers an event on every level (restart required); `DebugEvent` forces a given event in debug mode. All are in the BepInEx config.
+`EnableMod` turns the mod off; `DebugMode` mutates every enemy and triggers an event on every level (restart required); `DebugEvent` forces a given event in debug mode.
+
+The host's config decides what happens in the game: `EnableMutations` / `EnableEvents` turn all mutations / events off, and each mutation (`Fast`, `Regenerating`, `Golden`, `Giant`, `Mini`) and event (`BloodMoon`, `Blackout`, `Earthquake`, `MeteorShower`, `WildGravity`) has its own on/off entry. All are in the BepInEx config.
 
 ## Contact, Bugs & Ideas
 

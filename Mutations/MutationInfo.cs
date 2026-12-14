@@ -1,3 +1,4 @@
+using BepInEx.Configuration;
 using System;
 using System.Collections.Generic;
 
@@ -33,11 +34,18 @@ internal static class MutationInfo
         return (mask & type) != 0;
     }
 
+    public static bool Enabled(MutationType type)
+    {
+        ConfigEntry<bool> toggle;
+
+        return Plugin.EnableMutations.Value && Plugin.MutationToggles.TryGetValue(type, out toggle) && toggle.Value;
+    }
+
     public static MutationType Roll()
     {
         MutationType mask = Pick(MutationType.None);
 
-        if (UnityEngine.Random.value < EliteChance)
+        if (mask != MutationType.None && UnityEngine.Random.value < EliteChance)
             mask |= Pick(mask);
 
         return mask;
@@ -64,7 +72,7 @@ internal static class MutationInfo
 
         foreach (MutationType type in Pool)
         {
-            if (Has(taken, type) || (Has(SizeMutations, type) && Has(taken, SizeMutations)))
+            if (!Enabled(type) || Has(taken, type) || (Has(SizeMutations, type) && Has(taken, SizeMutations)))
                 continue;
 
             candidates.Add(type);

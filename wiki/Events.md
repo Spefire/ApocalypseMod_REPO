@@ -20,4 +20,6 @@ Blackout, Earthquake, Meteor Shower and Wild Gravity come in waves: a calm perio
 
 ## Configuration
 
-With `DebugMode` on, an event happens on every level (waves start after 5 s). `DebugEvent` forces a specific one; `None` picks randomly.
+Only the host's config matters. `EnableEvents` turns every event off; `BloodMoon`, `Blackout`, `Earthquake`, `MeteorShower` and `WildGravity` turn each one off individually (the chance per level stays 50% while at least one is enabled).
+
+With `DebugMode` on, an event happens on every level (waves start after 5 s). `DebugEvent` forces a specific one, even a disabled one; `None` picks randomly among the enabled ones.

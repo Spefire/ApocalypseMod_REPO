@@ -19,12 +19,18 @@ internal class EnemyMutation : MonoBehaviour
     {
         Rolled = true;
 
+        if (!Plugin.EnableMutations.Value)
+            return;
+
         float chance = Plugin.DebugAllow ? 1f : MutationInfo.Chance;
 
         if (Random.value >= chance)
             return;
 
         Type = MutationInfo.Roll();
+
+        if (Type == MutationType.None)
+            return;
 
         EnemyHealth health = GetComponentInChildren<EnemyHealth>(true);
 

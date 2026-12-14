@@ -7,7 +7,7 @@ BepInEx + Harmony mod for R.E.P.O. (sister project of RPGSkillsMod). Read [PLAN.
 - No code comments, except to explain genuinely complex logic.
 - Name things after the feature, not its category: `Mutations/<Name>/<Name>Mutation.cs`, `<Name>Relay.cs` for network sync, `<Name>Patch` for Harmony patches.
 - The host is authoritative: gameplay is decided and simulated by the host; clients only receive visuals through `*Relay.cs` RPCs sent with `ModNetwork.RpcToModdedPlayers`.
-- Balance values are constants in code, not config. Config stays limited to `EnableMod`, `DebugMode` and controls.
+- Balance values are constants in code, not config. Config stays limited to `EnableMod`, `DebugMode`/`DebugEvent`, the on/off toggles of mutations and events (host's config decides), and controls.
 - Any change to a feature must update `wiki/`, `README.md` and `CHANGELOG.md`.
 - A version bump updates `manifest.json`, `Plugin.cs`, `Properties/AssemblyInfo.cs` and `README.md`.
 

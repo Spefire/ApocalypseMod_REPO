@@ -15,7 +15,8 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Earthquake*: camera shake and jumping valuables.
 * *Meteor Shower*: meteors with a red warning light and a small explosion.
 * *Wild Gravity*: floating objects and low gravity for players.
-* `DebugEvent` setting to force an event when `DebugMode` is on.
+* `DebugEvent` setting to force an event when `DebugMode` is on.
+* Host config to turn off all mutations (`EnableMutations`) or each one individually, and all events (`EnableEvents`) or each one individually.
 * French translation of the event names and warnings.
 
 ### Changed
