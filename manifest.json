@@ -1,0 +1,9 @@
+{
+  "name": "ApocalypseMod",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/Spefire/ApocalypseMod_REPO",
+  "description": "Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2100"
+  ]
+}
