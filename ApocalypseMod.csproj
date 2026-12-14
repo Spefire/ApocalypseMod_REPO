@@ -68,6 +68,9 @@
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(GamePath)\REPO_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(GamePath)\REPO_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+    </Reference>
     <Reference Include="UnityEngine.UI">
       <HintPath>$(GamePath)\REPO_Data\Managed\UnityEngine.UI.dll</HintPath>
     </Reference>

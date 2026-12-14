@@ -11,10 +11,19 @@ Make R.E.P.O. more complex but **fun and chaotic** (casual tone): dangers are sp
 - Fully independent from RPGSkillsMod (compatible, no dependency).
 - Every player is expected to have the mod, but only the **host is required**: the host decides and simulates, modded clients get visuals via RPC.
 - Balance values are code constants (see conventions). Presets (Casual / Chaos) only if really needed.
-- English everywhere; French localization is limited to the mutation names (`Localization.cs`, `Loc.Tr`, same pattern as RPGSkillsMod).
+- English everywhere; French localization is limited to the mutation and event names (`Localization.cs`, `Loc.Tr`, same pattern as RPGSkillsMod).
 
-## Current state: v0.2.0 (prototype, builds, NOT tested in game)
-Implemented in `Mutations/`:
+## Current state: v0.3.0 (prototype, builds, NOT tested in game)
+Implemented in `Events/`:
+- `EventDirector`: the host rolls lazily once per `LevelGenerator` (50% chance, uniform pick; `DebugMode` forces an event, `DebugEvent` picks which). A postfix on `SemiFunc.OnLevelGenDone` sends `EventRelay.StartEvent(type, seed)`; `EventRelay` (on every `PlayerAvatar`) sends `StartEventRPC` from the host avatar to modded players (host included) and adds the matching `EventBehaviour`.
+- `EventBehaviour`: base component; announces in `UIBigMessage` once the game state is `Main`, then runs calm -> warning (`UIFocusText`) -> active phases from a seeded `System.Random` (Blood Moon is permanent). Everything stops when `RoundDirector.allExtractionPointsCompleted`. `Tick` runs in `LateUpdate`.
+- **Blood Moon**: red `EnvironmentDirector` ambient/fog overrides; host patches `EnemyDirector.AmountSetup` (3 extra `PickEnemies` + `totalAmount`) and `ValuableObject.DollarValueSetLogic` (x1.5 before it is synced).
+- **Blackout**: each client snapshots `LightManager.propLights` / `propEmissions` (`levelLight` only) and forces intensity 0 / black emission in `LateUpdate` (flicker during the warning), restores afterwards.
+- **Earthquake**: client camera shake; host kicks valuables every 0.3 s with `OverrideIndestructible`.
+- **Wild Gravity**: host `OverrideZeroGravity/Drag/AngularDrag` on every `PhysGrabObject` (not enemies) plus an initial lift; clients `PlayerController.AntiGravity`.
+- **Meteor Shower**: host picks impact points near modded players (ground raycast, line of sight) and sends `MeteorRPC`; every client builds a `MeteorStrike` (red pulsing light, falling light) and spawns the explosion through a `ParticleScriptExplosion` whose preset comes from the `Items/Item Grenade Explosive` prefab. Each client hurts its own player (`HurtCollider` rule), enemies are hurt on the host.
+
+Implemented in `Mutations/` (v0.1.0 - v0.2.0):
 - `MutationType` is a `[Flags]` enum: an enemy carries one mutation, or two for an elite (20% of mutated enemies; Giant and Mini exclusive). `MutationInfo` holds the weighted roll (Fast 3, Regenerating 2, Golden 1, Giant 2, Mini 2), the combined health/speed/scale multipliers and the (translated) labels.
 - `MutationDirector` + patches on `EnemyParent.Awake` (adds `EnemyMutation` and `MutationRelay`) and `EnemyParent.SpawnRPC` (host rolls once per enemy, 25%, re-syncs the mutation mask on every respawn).
 - `MutationRelay`: host -> modded players RPC `SetMutationRPC` (mask; the host receives it too), which also calls `EnemyMutation.ApplyScale`. `MutationNamePatch` (prefix on `ItemInfoUI.ItemInfoText`, enemy case) appends "(MUTATION)" or "(MUT/MUT)" to the enemy name shown when grabbing it, found via `PhysGrabber.grabbedPhysGrabObject`.
@@ -36,6 +45,16 @@ Use `DebugMode = true` (every enemy mutated) and check, in solo then with a frie
 - [ ] Giant / Mini (new in 0.2.0): the scale is applied to the `Enemy` and `EnemyRigidbody` transforms because the prefab hierarchy was not inspected. Check that the visuals and hitbox really resize on several enemy types, that Mini does not float / Giant does not sink (the rigidbody pivot is scaled too), that navigation and attacks still work. Fallback: scale only the visual child (add a hierarchy dump in `DebugMode` to find it).
 - [ ] Elites: "Name (A/B)" fits on screen at font size 30; stacked effects (e.g. Mini + Fast) feel fair; French names display with accents (`Loc`, game set to French).
 
+### Verification of v0.3.0 events (`DebugMode = true`, `DebugEvent` set to each event in turn)
+- [ ] The relay RPC reaches clients (the `PlayerAvatar` of the host exists on clients when `OnLevelGenDone` runs on the host); announcement text/emoji `{!}` displays.
+- [ ] Blood Moon: red tint visible (the `EnvironmentDirector` overrides may need a stronger color), 3 more enemies than usual, valuable values and the haul goal are higher on host and clients.
+- [ ] Blackout: lights and emissions go dark and come back exactly to normal (halos, light culling, fade-in), flashlights/truck lights unaffected, level still playable.
+- [ ] Earthquake: shake strength is comfortable, valuables jump without breaking or falling out of the map; grabbed objects are skipped.
+- [ ] Wild Gravity: objects float and fall back safely, the cart and players behave, `AntiGravity` really lets players float (otherwise add an upward force).
+- [ ] Meteor Shower: the explosion preset is found (`Items/Item Grenade Explosive`), sound and damage are fair (10 player / 50 enemy), no meteor lands behind walls, a client without the mod sees nothing and is not hurt.
+- [ ] Late joiners miss the current event (accepted); events end when all extraction points are completed.
+- [ ] Phase timings drift slightly between host and clients (seeded schedule + local timers): check it is not noticeable.
+
 ## Roadmap
 
 ### v0.2 - More mutations (host-side, low risk)
@@ -43,14 +62,9 @@ Done in 0.2.0: Giant / Mini, weights and elites (second mutation), French locali
 - [ ] **Explosive**: fireworks/explosion on death. `ParticleScriptExplosion.Spawn(position, size, damage, enemyDamage, ...)` needs an instance with an `explosionPreset` (none guaranteed in the scene); alternative proven in RPGSkillsMod `KaboumRelay`: `PhotonNetwork.InstantiateRoomObject("Items/Item Grenade Explosive", ...)`, `ItemGrenade.tickTime = 0`, `ItemToggle.ToggleItem(...)` (needs a non-null activator: check). Keep damage low (casual).
 - [ ] Colored outline/tint instead of (or in addition to) text; HUD/chat announcement with `SemiFunc.UIFocusText(message, color, flashColor, time)` the first time a mutation is seen.
 
-### v0.3 - Apocalyptic events (one per level, announced on screen)
-Announce with `SemiFunc.UIBigMessage(message, emoji, size, colorMain, colorFlash)`. Host picks the event from the level seed and broadcasts it through a `*Relay`.
-- [ ] **Blackout**: waves of light cuts with flashes. Hooks to study: `LightManager` (`instance`, `UpdateInstant`, `PropLight` via `SemiFunc.LightAdd/Remove`), `EnvironmentDirector.OverrideAmbientColor/OverrideFogColor/OverrideFogDistance(...)`, `PostProcessing`.
-- [ ] **Blood Moon**: faster/more enemies, higher valuable value. Hooks: `EnemyDirector` (spawn amount curves `amountCurve*`), `EnemyParent` timers (`SpawnedTimeMin/Max`, `DespawnedTimeMin/Max`, `DisableDecrease`, `SpawnedTimerSet`), `ValuableObject`.
-- [ ] **Earthquake**: camera shakes (`SemiFunc.CameraShake*`, `GameDirector.CameraShake/CameraImpact`), players tumble (`PlayerTumble`, `Tumble*` RPCs - to investigate), objects jostle (`PhysGrabObject`).
-- [ ] **Meteor Shower**: explosions with a ground shadow warning; same explosion question as Explosive; `HurtCollider`.
-- [ ] **Wild Gravity**: intermittent zero gravity (the game already has `ItemOrbZeroGravity` / `ItemStaffZeroGravity` to inspect).
-- [ ] Event director, config-free (constants), compatible with `DebugMode` (force a given event).
+### v0.3 - Apocalyptic events (done in 0.3.0, see Current state)
+Blood Moon, Blackout, Earthquake, Meteor Shower, Wild Gravity and the event director (50% per level, `DebugMode` / `DebugEvent`) are implemented; in-game verification is pending.
+- [ ] Ideas: players tumble during the Earthquake, event resync for late joiners, more event variety (e.g. Fog, Storm).
 
 ### v0.4 - Dynamic pressure
 - [ ] **Progressive horde**: tension rises with collected value; HUD gauge announces the next wave. Hooks: `RoundDirector` (`currentHaul`, `haulGoal`, `extractionPoints*`, `extractionPointActive`), `EnemyDirector.SetInvestigate(position, radius)`, `EnemyDirector.enemiesSpawned`, `EnemySpawn*`.

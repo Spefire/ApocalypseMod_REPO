@@ -9,7 +9,16 @@ internal static class Loc
         { "REGEN.", "RÉGÉN." },
         { "GOLD.", "DORÉ" },
         { "GIANT", "GÉANT" },
-        { "MINI", "MINI" }
+        { "MINI", "MINI" },
+        { "BLOOD MOON", "LUNE DE SANG" },
+        { "BLACKOUT", "PANNE DE COURANT" },
+        { "EARTHQUAKE", "SÉISME" },
+        { "METEOR SHOWER", "PLUIE DE MÉTÉORITES" },
+        { "WILD GRAVITY", "GRAVITÉ FOLLE" },
+        { "THE LIGHTS ARE FAILING", "LES LUMIÈRES VACILLENT" },
+        { "THE GROUND TREMBLES", "LE SOL TREMBLE" },
+        { "METEORS INCOMING", "MÉTÉORITES EN APPROCHE" },
+        { "GRAVITY IS FAILING", "LA GRAVITÉ FAIBLIT" }
     };
 
     private static bool IsFrench

@@ -6,6 +6,21 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
+## [0.3.0] - Apocalyptic events
+
+### Added
+* Events: each level has a 50% chance of one event, announced on screen.
+* *Blood Moon*: red level, 3 extra enemies, valuables worth 50% more.
+* *Blackout*: waves of flickering then dead level lights.
+* *Earthquake*: camera shake and jumping valuables.
+* *Meteor Shower*: meteors with a red warning light and a small explosion.
+* *Wild Gravity*: floating objects and low gravity for players.
+* `DebugEvent` setting to force an event when `DebugMode` is on.
+* French translation of the event names and warnings.
+
+### Changed
+* `DebugMode` also triggers an event on every level.
+
 ## [0.2.0] - Sizes and elites
 
 ### Added

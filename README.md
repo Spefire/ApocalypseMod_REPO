@@ -3,14 +3,15 @@
 Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. Fun and chaotic, never punishing.
 
 ![Status](https://img.shields.io/badge/Status-Early%20development-red)
-![Version](https://img.shields.io/badge/Version-0.2.0-blue)
+![Version](https://img.shields.io/badge/Version-0.3.0-blue)
 
 ## Features
 
 - **Enemy mutations**: some enemies spawn mutated (Fast, Regenerating, Golden, Giant, Mini) and show it next to their name when grabbed; rare elites carry two
-- Mutations are decided by the host and work without any setup
-- Multiplayer: **the host must have the mod**; players with the mod also see the mutation in the grab UI and the new enemy size
-- French translation of the mutation names
+- **Apocalyptic events**: each level has a 50% chance of Blood Moon, Blackout, Earthquake, Meteor Shower or Wild Gravity, announced on screen
+- Mutations and events are decided by the host and work without any setup
+- Multiplayer: **the host must have the mod**; players with the mod also see the mutation in the grab UI, the new enemy size and the event visuals
+- French translation of the mutation and event names
 - Independent from RPGSkillsMod, and compatible with it
 
 ## Mutations
@@ -23,7 +24,17 @@ Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. 
 | **Giant** | Bigger, 30% more health |
 | **Mini** | Smaller, faster, 30% less health |
 
-Details are in the [wiki](wiki/Mutations.md). Upcoming features are tracked in [PLAN.md](PLAN.md).
+## Events
+
+| Event | Effect |
+|---|---|
+| **Blood Moon** | Red level, 3 extra enemies, valuables worth 50% more |
+| **Blackout** | Lights flicker then go out in waves |
+| **Earthquake** | Camera shake, valuables jump |
+| **Meteor Shower** | Meteors with a warning light and a small explosion |
+| **Wild Gravity** | Floating objects, low gravity |
+
+Details are in the wiki: [Mutations](wiki/Mutations.md), [Events](wiki/Events.md). Upcoming features are tracked in [PLAN.md](PLAN.md).
 
 ## Installation
 
@@ -31,7 +42,7 @@ Install **ApocalypseMod** with your mod manager; BepInEx is installed automatica
 
 ## Configuration
 
-`EnableMod` turns the mod off; `DebugMode` mutates every enemy (restart required). Both are in the BepInEx config.
+`EnableMod` turns the mod off; `DebugMode` mutates every enemy and triggers an event on every level (restart required); `DebugEvent` forces a given event in debug mode. All are in the BepInEx config.
 
 ## Contact, Bugs & Ideas
 
