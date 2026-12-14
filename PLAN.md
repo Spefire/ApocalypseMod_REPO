@@ -28,8 +28,8 @@ Implemented in `Mutations/` (v0.1.0 - v0.2.0):
 - `MutationDirector` + patches on `EnemyParent.Awake` (adds `EnemyMutation` and `MutationRelay`) and `EnemyParent.SpawnRPC` (host rolls once per enemy, 25%, re-syncs the mutation mask on every respawn).
 - `MutationRelay`: host -> modded players RPC `SetMutationRPC` (mask; the host receives it too), which also calls `EnemyMutation.ApplyScale`. `MutationNamePatch` (prefix on `ItemInfoUI.ItemInfoText`, enemy case) appends "(MUTATION)" or "(MUT/MUT)" to the enemy name shown when grabbing it, found via `PhysGrabber.grabbedPhysGrabObject`.
 - **Giant / Mini**: `EnemyMutation.ApplyScale` multiplies the local scale of the `Enemy` and `EnemyRigidbody` transforms (original scales are remembered); health is scaled once at roll. Mini also gets a speed multiplier through the Fast patches.
-- **Fast**: prefixes on `EnemyNavMeshAgent.OverrideAgent` / `UpdateAgent` multiply speed and acceleration by 1.5.
-- **Regenerating**: host heals 4% max health per second via `EnemyHealth.Heal` (capped, only while alive and active).
+- **Fast**: prefixes on `EnemyNavMeshAgent.OverrideAgent` / `UpdateAgent` multiply speed and acceleration by 2.
+- **Regenerating**: host heals 5% max health per second via `EnemyHealth.Heal` (capped, only while alive and active).
 - **Golden**: `EnemyHealth.health` x1.5 at roll (through `MutationInfo.HealthMultiplier`); postfix on `EnemyParent.Despawn` spawns one extra valuable (tier above vanilla) on death, mirroring the vanilla drop conditions.
 - `ModNetwork` (player property announce, `HasMod`, `RpcToModdedPlayers`), `package.ps1`, wiki/README/CHANGELOG, placeholder `icon.png` (replace it).
 

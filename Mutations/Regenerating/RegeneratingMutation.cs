@@ -4,7 +4,7 @@ using UnityEngine;
 internal static class RegeneratingMutation
 {
     public const float Interval = 1f;
-    private const float HealFraction = 0.04f;
+    private const float HealFraction = 0.05f;
 
     public static void Tick(EnemyParent parent)
     {

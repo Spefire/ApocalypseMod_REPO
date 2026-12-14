@@ -6,6 +6,14 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
+## [Unreleased]
+
+### Changed
+* *Fast*: speed x2 (was x1.5).
+* *Regenerating*: heals 5% of its health every second (was 4%).
+* *Giant*: size x2 and health x2 (was x1.5 and +30%).
+* *Mini*: size x0.5 and -25% health (was x0.6 and -30%).
+
 ## [0.3.0] - Apocalyptic events
 
 ### Added

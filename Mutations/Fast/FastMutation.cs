@@ -2,7 +2,7 @@ using HarmonyLib;
 
 internal static class FastMutation
 {
-    public const float SpeedMultiplier = 1.5f;
+    public const float SpeedMultiplier = 2f;
 
     public static float GetMultiplier(EnemyNavMeshAgent agent)
     {

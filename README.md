@@ -18,11 +18,11 @@ Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. 
 
 | Mutation | Effect |
 |---|---|
-| **Fast** | Moves 50% faster |
+| **Fast** | Moves twice as fast |
 | **Regenerating** | Slowly heals itself |
 | **Golden** | 50% more health, drops an extra valuable |
-| **Giant** | Bigger, 30% more health |
-| **Mini** | Smaller, faster, 30% less health |
+| **Giant** | Twice as big, twice the health |
+| **Mini** | Half the size, faster, 25% less health |
 
 ## Events
 
