@@ -16,7 +16,7 @@ Make R.E.P.O. more complex but **fun and chaotic** (casual tone): dangers are sp
 ## Current state: v0.1.0 (prototype, builds, NOT tested in game)
 Implemented in `Mutations/`:
 - `MutationDirector` + patches on `EnemyParent.Awake` (adds `EnemyMutation` and `MutationRelay`) and `EnemyParent.SpawnRPC` (host rolls once per enemy, 25%, uniform among the pool, re-syncs on every respawn).
-- `MutationRelay`: host -> modded players RPC `SetMutationRPC`; creates the `MutationLabel` (TextMeshPro billboard above `Enemy.CenterTransform`, hidden while `EnableObject` is inactive).
+- `MutationRelay`: host -> modded players RPC `SetMutationRPC`. `MutationNamePatch` (prefix on `ItemInfoUI.ItemInfoText`, enemy case) appends "(MUTATION)" to the enemy name shown when grabbing it, found via `PhysGrabber.grabbedPhysGrabObject`.
 - **Fast**: prefixes on `EnemyNavMeshAgent.OverrideAgent` / `UpdateAgent` multiply speed and acceleration by 1.5.
 - **Regenerating**: host heals 4% max health per second via `EnemyHealth.Heal` (capped, only while alive and active).
 - **Golden**: `EnemyHealth.health` x1.5 at roll; postfix on `EnemyParent.Despawn` spawns one extra valuable (tier above vanilla) on death, mirroring the vanilla drop conditions.
@@ -25,11 +25,11 @@ Implemented in `Mutations/`:
 ### First thing to do next: in-game verification of v0.1.0
 Use `DebugMode = true` (every enemy mutated) and check, in solo then with a friend (host with mod, client with and without mod):
 - [ ] The mod loads, no Harmony patch error in the BepInEx log (patch targets were verified by decompiling, but never run).
-- [ ] Labels: readable size (`MutationLabel.FontSize` 5, `HeightOffset` 2 are guesses), correct height per enemy, hidden when despawned, no leftover labels after the level.
+- [ ] Grab UI name: "Name (MUTATION)" shows when grabbing a mutated enemy (including with a modded client), fits on screen at font size 30, vanilla name unchanged for non-mutated enemies; the prefix finds the enemy through `PhysGrabber.grabbedPhysGrabObject` (internal, via `Traverse`).
 - [ ] Fast: enemy visibly faster in roam AND chase. Known gaps: `EnemyNavMeshAgent.Update` resets `Agent.speed = DefaultSpeed` when an override timer ends (base speed, unboosted); `EnemyGnome` writes `Agent.speed = DefaultSpeed` directly; `EnemySnatcher` writes `agent.speed` directly (horse). If needed, postfix `EnemyNavMeshAgent.Update` or scale `DefaultSpeed` via `Traverse`.
 - [ ] Regenerating: heals after damage, green flash is not too noisy (`Heal` sends an RPC each tick), no healing of dead enemies.
 - [ ] Golden: extra valuable drops exactly once per death (guard: `EnemyMutation.BonusDropped`, reset at each spawn), only when the vanilla drop conditions hold (`valuableSpawnTimer > 0`), correct position/tier.
-- [ ] Late joiners miss labels already sent (RPC is sent at each respawn only): acceptable or add a resync on join.
+- [ ] Late joiners miss mutations already sent (RPC is sent at each respawn only): acceptable or add a resync on join.
 - [ ] Enemies that should not mutate (multi-part, bosses, special spawners): decide an exclusion list.
 
 ## Roadmap

@@ -1,5 +1,3 @@
-using UnityEngine;
-
 internal enum MutationType
 {
     None = 0,
@@ -24,20 +22,9 @@ internal static class MutationInfo
         switch (type)
         {
             case MutationType.Fast: return "FAST";
-            case MutationType.Regenerating: return "REGENERATING";
-            case MutationType.Golden: return "GOLDEN";
+            case MutationType.Regenerating: return "REGEN.";
+            case MutationType.Golden: return "GOLD.";
             default: return string.Empty;
-        }
-    }
-
-    public static Color LabelColor(MutationType type)
-    {
-        switch (type)
-        {
-            case MutationType.Fast: return new Color(1f, 0.55f, 0.1f);
-            case MutationType.Regenerating: return new Color(0.3f, 1f, 0.45f);
-            case MutationType.Golden: return new Color(1f, 0.85f, 0.2f);
-            default: return Color.white;
         }
     }
 }

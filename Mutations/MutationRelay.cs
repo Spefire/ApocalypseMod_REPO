@@ -3,7 +3,7 @@ using UnityEngine;
 
 internal class MutationRelay : MonoBehaviour
 {
-    // Only the host decides mutations; clients just receive them to show the label.
+    // Only the host decides mutations; clients just receive them to show the mutation in the grab UI.
     [PunRPC]
     public void SetMutationRPC(int type, PhotonMessageInfo info = default(PhotonMessageInfo))
     {
@@ -37,8 +37,5 @@ internal class MutationRelay : MonoBehaviour
             return;
 
         mutation.Type = type;
-
-        if (mutation.Label == null && type != MutationType.None)
-            mutation.Label = MutationLabel.Create(GetComponent<EnemyParent>(), type);
     }
 }

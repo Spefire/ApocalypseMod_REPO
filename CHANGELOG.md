@@ -13,5 +13,5 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Fast*: +50% movement speed.
 * *Regenerating*: heals 4% of its health every second.
 * *Golden*: +50% health and one extra valuable dropped on death.
-* Mutation label above mutated enemies for players who have the mod.
+* Mutation shown next to the enemy name in the grab UI (e.g. "Gnome (FAST)") for players who have the mod.
 * `EnableMod` and `DebugMode` (mutates every enemy) settings.

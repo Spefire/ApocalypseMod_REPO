@@ -1,6 +1,6 @@
 # Mutations
 
-Each enemy has a 25% chance to be mutated once per level. A mutation stays with the enemy every time it respawns. The host decides; players with the mod see a label above mutated enemies.
+Each enemy has a 25% chance to be mutated once per level. A mutation stays with the enemy every time it respawns. The host decides; players with the mod see the mutation next to the enemy name when they grab it (e.g. "Gnome (FAST)").
 
 | Mutation | Effect |
 |---|---|

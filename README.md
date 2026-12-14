@@ -7,9 +7,9 @@ Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. 
 
 ## Features
 
-- **Enemy mutations**: some enemies spawn mutated (Fast, Regenerating, Golden) and show a label above their head
+- **Enemy mutations**: some enemies spawn mutated (Fast, Regenerating, Golden) and show it next to their name when grabbed
 - Mutations are decided by the host and work without any setup
-- Multiplayer: **the host must have the mod**; players with the mod also see the mutation labels
+- Multiplayer: **the host must have the mod**; players with the mod also see the mutation in the grab UI
 - Independent from RPGSkillsMod, and compatible with it
 
 ## Mutations

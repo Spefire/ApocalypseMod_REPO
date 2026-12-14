@@ -7,7 +7,6 @@ internal class EnemyMutation : MonoBehaviour
     public MutationType Type { get; set; }
     public bool Rolled { get; private set; }
     public bool BonusDropped { get; set; }
-    public MutationLabel Label { get; set; }
 
     public void Roll()
     {
