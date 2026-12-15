@@ -6,7 +6,7 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ---
 
-## [Unreleased]
+## [0.4.0] - Rebalance
 
 ### Removed
 * Elites: enemies no longer carry a second mutation.
@@ -16,18 +16,22 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 * *Regenerating*: heals 5% of its health every second (was 4%).
 * *Giant*: size x2 and health x2 (was x1.5 and +30%).
 * *Mini*: size x0.5 and -25% health (was x0.6 and -30%).
+* Events: each level now has a 75% chance of one event (was 50%).
+* Events come in waves with fixed durations: 2 min first calm, 5 min between waves, 5 s warning, 2 min active (30 s, 5 s and 25 s with `DebugMode`).
+* *Blood Moon*: the 3 extra enemies are now 1 easy, 1 medium and 1 hard.
+* *Earthquake*: adds a brown-yellow fog.
+* *Wild Gravity*: adds a blue-white fog.
 
 ## [0.3.0] - Apocalyptic events
 
 ### Added
-* Events: each level has a 75% chance of one event, announced on screen.
-* *Blood Moon*: red level, 3 extra enemies (1 easy, 1 medium, 1 hard), valuables worth 50% more.
+* Events: each level has a 50% chance of one event, announced on screen.
+* *Blood Moon*: red level, 3 extra enemies, valuables worth 50% more.
 * *Blackout*: waves of flickering then dead level lights.
-* *Earthquake*: camera shake, jumping valuables and a brown-yellow fog.
+* *Earthquake*: camera shake and jumping valuables.
 * *Meteor Shower*: meteors with a red warning light and a small explosion.
-* *Wild Gravity*: floating objects, low gravity for players and a blue-white fog.
-* `DebugEvent` setting to force an event when `DebugMode` is on; with `DebugMode`, waves use a 30 s calm, 5 s warning and 25 s active phase.
-* Events come in waves: 2 min first calm, 5 min between waves, 5 s warning, 2 min active.
+* *Wild Gravity*: floating objects and low gravity for players.
+* `DebugEvent` setting to force an event when `DebugMode` is on.
 * Host config to turn off all mutations (`EnableMutations`) or each one individually, and all events (`EnableEvents`) or each one individually.
 * French translation of the event names and warnings.
 

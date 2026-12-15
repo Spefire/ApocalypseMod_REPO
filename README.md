@@ -3,7 +3,7 @@
 Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. Fun and chaotic, never punishing.
 
 ![Status](https://img.shields.io/badge/Status-Early%20development-red)
-![Version](https://img.shields.io/badge/Version-0.3.0-blue)
+![Version](https://img.shields.io/badge/Version-0.4.0-blue)
 
 ## Features
 
