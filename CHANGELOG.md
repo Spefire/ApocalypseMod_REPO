@@ -8,6 +8,9 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 
 ## [Unreleased]
 
+### Removed
+* Elites: enemies no longer carry a second mutation.
+
 ### Changed
 * *Fast*: speed x2 (was x1.5).
 * *Regenerating*: heals 5% of its health every second (was 4%).

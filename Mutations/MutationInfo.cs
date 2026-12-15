@@ -16,9 +16,6 @@ internal enum MutationType
 internal static class MutationInfo
 {
     public const float Chance = 0.25f;
-    public const float EliteChance = 0.2f;
-
-    private const MutationType SizeMutations = MutationType.Giant | MutationType.Mini;
 
     public static readonly MutationType[] Pool =
     {
@@ -41,16 +38,6 @@ internal static class MutationInfo
         return Plugin.EnableMutations.Value && Plugin.MutationToggles.TryGetValue(type, out toggle) && toggle.Value;
     }
 
-    public static MutationType Roll()
-    {
-        MutationType mask = Pick(MutationType.None);
-
-        if (mask != MutationType.None && UnityEngine.Random.value < EliteChance)
-            mask |= Pick(mask);
-
-        return mask;
-    }
-
     private static int Weight(MutationType type)
     {
         switch (type)
@@ -64,15 +51,14 @@ internal static class MutationInfo
         }
     }
 
-    // Weighted pick among mutations not already taken; Giant and Mini exclude each other.
-    private static MutationType Pick(MutationType taken)
+    public static MutationType Roll()
     {
         List<MutationType> candidates = new List<MutationType>();
         int total = 0;
 
         foreach (MutationType type in Pool)
         {
-            if (!Enabled(type) || Has(taken, type) || (Has(SizeMutations, type) && Has(taken, SizeMutations)))
+            if (!Enabled(type))
                 continue;
 
             candidates.Add(type);

@@ -7,7 +7,7 @@ Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. 
 
 ## Features
 
-- **Enemy mutations**: some enemies spawn mutated (Fast, Regenerating, Golden, Giant, Mini) and show it next to their name when grabbed; rare elites carry two
+- **Enemy mutations**: some enemies spawn mutated (Fast, Regenerating, Golden, Giant, Mini) and show it next to their name when grabbed
 - **Apocalyptic events**: each level has a 50% chance of Blood Moon, Blackout, Earthquake, Meteor Shower or Wild Gravity, announced on screen
 - Mutations and events are decided by the host and work without any setup
 - Multiplayer: **the host must have the mod**; players with the mod also see the mutation in the grab UI, the new enemy size and the event visuals

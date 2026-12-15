@@ -10,14 +10,10 @@ Each enemy has a 25% chance to be mutated once per level. A mutation stays with 
 | **Giant** | Size x2, health x2 | 2 |
 | **Mini** | Size x0.5, speed x1.25, health x0.75 | 2 |
 
-The weight is the relative chance of a mutation being picked.
-
-## Elites
-
-A mutated enemy has a 20% chance to be an elite and carry a second mutation, shown as "Gnome (FAST/GOLD.)". Effects stack (an elite Mini/Fast moves x1.875 faster). Giant and Mini never combine.
+The weight is the relative chance of a mutation being picked. An enemy carries at most one mutation.
 
 `DebugMode` mutates every enemy.
 
 ## Configuration
 
-Only the host's config matters. `EnableMutations` turns every mutation off; `Fast`, `Regenerating`, `Golden`, `Giant` and `Mini` turn each one off individually. Disabled mutations are never picked, including for elites.
+Only the host's config matters. `EnableMutations` turns every mutation off; `Fast`, `Regenerating`, `Golden`, `Giant` and `Mini` turn each one off individually. Disabled mutations are never picked.

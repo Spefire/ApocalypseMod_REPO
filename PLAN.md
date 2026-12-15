@@ -24,7 +24,7 @@ Implemented in `Events/`:
 - **Meteor Shower**: host picks impact points near modded players (ground raycast, line of sight) and sends `MeteorRPC`; every client builds a `MeteorStrike` (red pulsing light, falling light) and spawns the explosion through a `ParticleScriptExplosion` whose preset comes from the `Items/Item Grenade Explosive` prefab. Each client hurts its own player (`HurtCollider` rule), enemies are hurt on the host.
 
 Implemented in `Mutations/` (v0.1.0 - v0.2.0):
-- `MutationType` is a `[Flags]` enum: an enemy carries one mutation, or two for an elite (20% of mutated enemies; Giant and Mini exclusive). `MutationInfo` holds the weighted roll (Fast 3, Regenerating 2, Golden 1, Giant 2, Mini 2), the combined health/speed/scale multipliers and the (translated) labels.
+- `MutationType` is a `[Flags]` enum: an enemy carries a single mutation. `MutationInfo` holds the weighted roll (Fast 3, Regenerating 2, Golden 1, Giant 2, Mini 2), the combined health/speed/scale multipliers and the (translated) labels.
 - `MutationDirector` + patches on `EnemyParent.Awake` (adds `EnemyMutation` and `MutationRelay`) and `EnemyParent.SpawnRPC` (host rolls once per enemy, 25%, re-syncs the mutation mask on every respawn).
 - `MutationRelay`: host -> modded players RPC `SetMutationRPC` (mask; the host receives it too), which also calls `EnemyMutation.ApplyScale`. `MutationNamePatch` (prefix on `ItemInfoUI.ItemInfoText`, enemy case) appends "(MUTATION)" or "(MUT/MUT)" to the enemy name shown when grabbing it, found via `PhysGrabber.grabbedPhysGrabObject`.
 - **Giant / Mini**: `EnemyMutation.ApplyScale` multiplies the local scale of the `Enemy` and `EnemyRigidbody` transforms (original scales are remembered); health is scaled once at roll. Mini also gets a speed multiplier through the Fast patches.
@@ -43,7 +43,7 @@ Use `DebugMode = true` (every enemy mutated) and check, in solo then with a frie
 - [ ] Late joiners miss mutations already sent (RPC is sent at each respawn only): acceptable or add a resync on join.
 - [ ] Enemies that should not mutate (multi-part, bosses, special spawners): decide an exclusion list.
 - [ ] Giant / Mini (new in 0.2.0): the scale is applied to the `Enemy` and `EnemyRigidbody` transforms because the prefab hierarchy was not inspected. Check that the visuals and hitbox really resize on several enemy types, that Mini does not float / Giant does not sink (the rigidbody pivot is scaled too), that navigation and attacks still work. Fallback: scale only the visual child (add a hierarchy dump in `DebugMode` to find it).
-- [ ] Elites: "Name (A/B)" fits on screen at font size 30; stacked effects (e.g. Mini + Fast) feel fair; French names display with accents (`Loc`, game set to French).
+- [ ] Labels: "Name (MUT)" fits on screen at font size 30; French names display with accents (`Loc`, game set to French).
 
 ### Verification of v0.3.0 events (`DebugMode = true`, `DebugEvent` set to each event in turn)
 - [ ] The relay RPC reaches clients (the `PlayerAvatar` of the host exists on clients when `OnLevelGenDone` runs on the host); announcement text/emoji `{!}` displays.
