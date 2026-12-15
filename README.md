@@ -8,7 +8,7 @@ Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. 
 ## Features
 
 - **Enemy mutations**: some enemies spawn mutated (Fast, Regenerating, Golden, Giant, Mini) and show it next to their name when grabbed
-- **Apocalyptic events**: each level has a 50% chance of Blood Moon, Blackout, Earthquake, Meteor Shower or Wild Gravity, announced on screen
+- **Apocalyptic events**: each level has a 75% chance of Blood Moon, Blackout, Earthquake, Meteor Shower or Wild Gravity, announced on screen
 - Mutations and events are decided by the host and work without any setup
 - Multiplayer: **the host must have the mod**; players with the mod also see the mutation in the grab UI, the new enemy size and the event visuals
 - French translation of the mutation and event names
@@ -30,9 +30,9 @@ Makes R.E.P.O. wilder: mutated enemies, apocalyptic events and rising pressure. 
 |---|---|
 | **Blood Moon** | Red level, 3 extra enemies, valuables worth 50% more |
 | **Blackout** | Lights flicker then go out in waves |
-| **Earthquake** | Camera shake, valuables jump |
+| **Earthquake** | Camera shake, valuables jump, brown-yellow fog |
 | **Meteor Shower** | Meteors with a warning light and a small explosion |
-| **Wild Gravity** | Floating objects, low gravity |
+| **Wild Gravity** | Floating objects, low gravity, blue-white fog |
 
 Details are in the wiki: [Mutations](wiki/Mutations.md), [Events](wiki/Events.md). Upcoming features are tracked in [PLAN.md](PLAN.md).
 

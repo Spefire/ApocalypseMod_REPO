@@ -20,13 +20,14 @@ The format is based on **Keep a Changelog**, and this project follows **Semantic
 ## [0.3.0] - Apocalyptic events
 
 ### Added
-* Events: each level has a 50% chance of one event, announced on screen.
-* *Blood Moon*: red level, 3 extra enemies, valuables worth 50% more.
+* Events: each level has a 75% chance of one event, announced on screen.
+* *Blood Moon*: red level, 3 extra enemies (1 easy, 1 medium, 1 hard), valuables worth 50% more.
 * *Blackout*: waves of flickering then dead level lights.
-* *Earthquake*: camera shake and jumping valuables.
+* *Earthquake*: camera shake, jumping valuables and a brown-yellow fog.
 * *Meteor Shower*: meteors with a red warning light and a small explosion.
-* *Wild Gravity*: floating objects and low gravity for players.
-* `DebugEvent` setting to force an event when `DebugMode` is on.
+* *Wild Gravity*: floating objects, low gravity for players and a blue-white fog.
+* `DebugEvent` setting to force an event when `DebugMode` is on; with `DebugMode`, waves use a 30 s calm, 5 s warning and 25 s active phase.
+* Events come in waves: 2 min first calm, 5 min between waves, 5 s warning, 2 min active.
 * Host config to turn off all mutations (`EnableMutations`) or each one individually, and all events (`EnableEvents`) or each one individually.
 * French translation of the event names and warnings.
 

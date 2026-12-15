@@ -15,12 +15,12 @@ Make R.E.P.O. more complex but **fun and chaotic** (casual tone): dangers are sp
 
 ## Current state: v0.3.0 (prototype, builds, NOT tested in game)
 Implemented in `Events/`:
-- `EventDirector`: the host rolls lazily once per `LevelGenerator` (50% chance, uniform pick; `DebugMode` forces an event, `DebugEvent` picks which). A postfix on `SemiFunc.OnLevelGenDone` sends `EventRelay.StartEvent(type, seed)`; `EventRelay` (on every `PlayerAvatar`) sends `StartEventRPC` from the host avatar to modded players (host included) and adds the matching `EventBehaviour`.
-- `EventBehaviour`: base component; announces in `UIBigMessage` once the game state is `Main`, then runs calm -> warning (`UIFocusText`) -> active phases from a seeded `System.Random` (Blood Moon is permanent). Everything stops when `RoundDirector.allExtractionPointsCompleted`. `Tick` runs in `LateUpdate`.
-- **Blood Moon**: red `EnvironmentDirector` ambient/fog overrides; host patches `EnemyDirector.AmountSetup` (3 extra `PickEnemies` + `totalAmount`) and `ValuableObject.DollarValueSetLogic` (x1.5 before it is synced).
+- `EventDirector`: the host rolls lazily once per `LevelGenerator` (75% chance, uniform pick; `DebugMode` forces an event, `DebugEvent` picks which). A postfix on `SemiFunc.OnLevelGenDone` sends `EventRelay.StartEvent(type, seed)`; `EventRelay` (on every `PlayerAvatar`) sends `StartEventRPC` from the host avatar to modded players (host included) and adds the matching `EventBehaviour`.
+- `EventBehaviour`: base component; announces in `UIBigMessage` once the game state is `Main`, then runs calm -> warning (`UIFocusText`) -> active phases with fixed durations in `EventInfo` (Blood Moon is permanent). Everything stops when `RoundDirector.allExtractionPointsCompleted`. `Tick` runs in `LateUpdate`.
+- **Blood Moon**: red `EnvironmentDirector` ambient/fog overrides; host patches `EnemyDirector.AmountSetup` (3 extra `PickEnemies`, one per difficulty, + `totalAmount`) and `ValuableObject.DollarValueSetLogic` (x1.5 before it is synced).
 - **Blackout**: each client snapshots `LightManager.propLights` / `propEmissions` (`levelLight` only) and forces intensity 0 / black emission in `LateUpdate` (flicker during the warning), restores afterwards.
-- **Earthquake**: client camera shake; host kicks valuables every 0.3 s with `OverrideIndestructible`.
-- **Wild Gravity**: host `OverrideZeroGravity/Drag/AngularDrag` on every `PhysGrabObject` (not enemies) plus an initial lift; clients `PlayerController.AntiGravity`.
+- **Earthquake**: client camera shake and brown-yellow ambient/fog (`EventBehaviour.Tint`, warning included); host kicks valuables every 0.3 s with `OverrideIndestructible`.
+- **Wild Gravity**: blue-white ambient/fog (`Tint`, warning included); host `OverrideZeroGravity/Drag/AngularDrag` on every `PhysGrabObject` (not enemies) plus an initial lift; clients `PlayerController.AntiGravity`.
 - **Meteor Shower**: host picks impact points near modded players (ground raycast, line of sight) and sends `MeteorRPC`; every client builds a `MeteorStrike` (red pulsing light, falling light) and spawns the explosion through a `ParticleScriptExplosion` whose preset comes from the `Items/Item Grenade Explosive` prefab. Each client hurts its own player (`HurtCollider` rule), enemies are hurt on the host.
 
 Implemented in `Mutations/` (v0.1.0 - v0.2.0):
@@ -51,7 +51,7 @@ Use `DebugMode = true` (every enemy mutated) and check, in solo then with a frie
 - [ ] Blackout: lights and emissions go dark and come back exactly to normal (halos, light culling, fade-in), flashlights/truck lights unaffected, level still playable.
 - [ ] Earthquake: shake strength is comfortable, valuables jump without breaking or falling out of the map; grabbed objects are skipped.
 - [ ] Wild Gravity: objects float and fall back safely, the cart and players behave, `AntiGravity` really lets players float (otherwise add an upward force).
-- [ ] Meteor Shower: the explosion preset is found (`Items/Item Grenade Explosive`), sound and damage are fair (10 player / 50 enemy), no meteor lands behind walls, a client without the mod sees nothing and is not hurt.
+- [ ] Meteor Shower: the explosion preset is found (`Items/Item Grenade Explosive`), sound and damage are fair (10 player / 20 enemy), no meteor lands behind walls, a client without the mod sees nothing and is not hurt.
 - [ ] Late joiners miss the current event (accepted); events end when all extraction points are completed.
 - [ ] Phase timings drift slightly between host and clients (seeded schedule + local timers): check it is not noticeable.
 
@@ -63,7 +63,7 @@ Done in 0.2.0: Giant / Mini, weights and elites (second mutation), French locali
 - [ ] Colored outline/tint instead of (or in addition to) text; HUD/chat announcement with `SemiFunc.UIFocusText(message, color, flashColor, time)` the first time a mutation is seen.
 
 ### v0.3 - Apocalyptic events (done in 0.3.0, see Current state)
-Blood Moon, Blackout, Earthquake, Meteor Shower, Wild Gravity and the event director (50% per level, `DebugMode` / `DebugEvent`) are implemented; in-game verification is pending.
+Blood Moon, Blackout, Earthquake, Meteor Shower, Wild Gravity and the event director (75% per level, `DebugMode` / `DebugEvent`) are implemented; in-game verification is pending.
 - [ ] Ideas: players tumble during the Earthquake, event resync for late joiners, more event variety (e.g. Fog, Storm).
 
 ### v0.4 - Dynamic pressure

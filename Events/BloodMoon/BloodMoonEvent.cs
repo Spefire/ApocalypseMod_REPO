@@ -5,8 +5,9 @@ using UnityEngine;
 internal class BloodMoonEvent : EventBehaviour
 {
     public const float ValueMultiplier = 1.5f;
-    public const int ExtraEnemiesTier1 = 2;
+    public const int ExtraEnemiesTier1 = 1;
     public const int ExtraEnemiesTier2 = 1;
+    public const int ExtraEnemiesTier3 = 1;
 
     private static readonly Color Ambient = new Color(0.4f, 0.04f, 0.04f);
     private static readonly Color Fog = new Color(0.25f, 0.01f, 0.01f);
@@ -16,11 +17,7 @@ internal class BloodMoonEvent : EventBehaviour
 
     protected override void Tick(EventPhase phase)
     {
-        if (EnvironmentDirector.Instance == null)
-            return;
-
-        EnvironmentDirector.Instance.OverrideAmbientColor(Ambient);
-        EnvironmentDirector.Instance.OverrideFogColor(Fog);
+        Tint(Ambient, Fog);
     }
 }
 
@@ -36,6 +33,7 @@ internal static class BloodMoonEnemiesPatch
 
         Add(director, __instance.enemiesDifficulty1, BloodMoonEvent.ExtraEnemiesTier1);
         Add(director, __instance.enemiesDifficulty2, BloodMoonEvent.ExtraEnemiesTier2);
+        Add(director, __instance.enemiesDifficulty3, BloodMoonEvent.ExtraEnemiesTier3);
     }
 
     private static void Add(Traverse director, List<EnemySetup> pool, int count)

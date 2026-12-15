@@ -7,18 +7,17 @@ internal class EarthquakeEvent : EventBehaviour
     private const float ShakeStrength = 1.5f;
     private const float WarningShakeStrength = 0.5f;
     private const float KickInterval = 0.3f;
-    private const float KickUp = 1.2f;
-    private const float KickSide = 0.6f;
+    private const float KickUp = 1.4f;
+    private const float KickSide = 0.8f;
+
+    private static readonly Color Ambient = new Color(0.4f, 0.28f, 0.05f);
+    private static readonly Color Fog = new Color(0.32f, 0.22f, 0.04f);
 
     private readonly List<PhysGrabObject> valuables = new List<PhysGrabObject>();
     private float shakeTimer;
     private float kickTimer;
 
     protected override EventType Type { get { return EventType.Earthquake; } }
-    protected override float CalmMin { get { return 40f; } }
-    protected override float CalmMax { get { return 80f; } }
-    protected override float ActiveMin { get { return 8f; } }
-    protected override float ActiveMax { get { return 12f; } }
 
     protected override void OnActiveStart()
     {
@@ -38,6 +37,8 @@ internal class EarthquakeEvent : EventBehaviour
 
     protected override void Tick(EventPhase phase)
     {
+        Tint(Ambient, Fog);
+
         bool active = phase == EventPhase.Active;
 
         shakeTimer -= Time.deltaTime;

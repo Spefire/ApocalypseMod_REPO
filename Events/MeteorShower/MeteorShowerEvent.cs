@@ -15,10 +15,6 @@ internal class MeteorShowerEvent : EventBehaviour
     private float nextMeteor;
 
     protected override EventType Type { get { return EventType.MeteorShower; } }
-    protected override float CalmMin { get { return 40f; } }
-    protected override float CalmMax { get { return 70f; } }
-    protected override float ActiveMin { get { return 20f; } }
-    protected override float ActiveMax { get { return 30f; } }
 
     protected override void Tick(EventPhase phase)
     {
@@ -84,7 +80,7 @@ internal class MeteorShowerEvent : EventBehaviour
 internal class MeteorStrike : MonoBehaviour
 {
     public const int PlayerDamage = 10;
-    public const int EnemyDamage = 50;
+    public const int EnemyDamage = 20;
     public const float Size = 0.8f;
     public const float ForceMultiplier = 2f;
 

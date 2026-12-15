@@ -22,11 +22,6 @@ internal abstract class EventBehaviour : MonoBehaviour
     protected abstract EventType Type { get; }
 
     protected virtual bool Phased { get { return true; } }
-    protected virtual float CalmMin { get { return 45f; } }
-    protected virtual float CalmMax { get { return 90f; } }
-    protected virtual float WarningTime { get { return 3f; } }
-    protected virtual float ActiveMin { get { return 15f; } }
-    protected virtual float ActiveMax { get { return 25f; } }
 
     protected bool IsHost { get { return SemiFunc.IsMasterClientOrSingleplayer(); } }
 
@@ -34,7 +29,7 @@ internal abstract class EventBehaviour : MonoBehaviour
     {
         Rng = new System.Random(seed);
         Phase = Phased ? EventPhase.Calm : EventPhase.Active;
-        timer = NextCalm();
+        timer = Plugin.DebugAllow ? EventInfo.DebugCalm : EventInfo.FirstCalm;
     }
 
     protected virtual void OnWarning() { }
@@ -42,16 +37,13 @@ internal abstract class EventBehaviour : MonoBehaviour
     protected virtual void Restore() { }
     protected virtual void Tick(EventPhase phase) { }
 
-    private float Roll(float min, float max)
+    protected static void Tint(Color ambient, Color fog)
     {
-        return min + (float)Rng.NextDouble() * (max - min);
-    }
+        if (EnvironmentDirector.Instance == null)
+            return;
 
-    private float NextCalm()
-    {
-        float calm = Roll(CalmMin, CalmMax);
-
-        return Plugin.DebugAllow ? EventInfo.DebugCalm : calm;
+        EnvironmentDirector.Instance.OverrideAmbientColor(ambient);
+        EnvironmentDirector.Instance.OverrideFogColor(fog);
     }
 
     private static bool LevelRunning()
@@ -105,20 +97,20 @@ internal abstract class EventBehaviour : MonoBehaviour
         {
             case EventPhase.Calm:
                 Phase = EventPhase.Warning;
-                timer = WarningTime;
-                SemiFunc.UIFocusText(EventInfo.Warning(Type), EventInfo.Color(Type), EventInfo.Color(Type), WarningTime + 1f);
+                timer = EventInfo.WarningTime;
+                SemiFunc.UIFocusText(EventInfo.Warning(Type), EventInfo.Color(Type), EventInfo.Color(Type), EventInfo.WarningTime + 1f);
                 OnWarning();
                 break;
 
             case EventPhase.Warning:
                 Phase = EventPhase.Active;
-                timer = Roll(ActiveMin, ActiveMax);
+                timer = Plugin.DebugAllow ? EventInfo.DebugActive : EventInfo.ActiveTime;
                 OnActiveStart();
                 break;
 
             default:
                 Phase = EventPhase.Calm;
-                timer = NextCalm();
+                timer = Plugin.DebugAllow ? EventInfo.DebugCalm : EventInfo.NextCalm;
                 Restore();
                 break;
         }

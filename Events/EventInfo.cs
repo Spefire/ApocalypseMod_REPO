@@ -12,8 +12,13 @@ public enum EventType
 
 internal static class EventInfo
 {
-    public const float ChancePerLevel = 0.5f;
-    public const float DebugCalm = 5f;
+    public const float ChancePerLevel = 0.75f;
+    public const float FirstCalm = 120f;
+    public const float NextCalm = 300f;
+    public const float WarningTime = 5f;
+    public const float ActiveTime = 120f;
+    public const float DebugCalm = 30f;
+    public const float DebugActive = 25f;
 
     public static readonly EventType[] All =
     {

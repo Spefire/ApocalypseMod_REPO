@@ -10,12 +10,13 @@ internal class WildGravityEvent : EventBehaviour
     private const float SpinMax = 2f;
     private const float LandingProtection = 4f;
 
+    private static readonly Color Ambient = new Color(0.3f, 0.4f, 0.65f);
+    private static readonly Color Fog = new Color(0.45f, 0.55f, 0.8f);
+
     private readonly List<PhysGrabObject> bodies = new List<PhysGrabObject>();
     private float refreshTimer;
 
     protected override EventType Type { get { return EventType.WildGravity; } }
-    protected override float CalmMin { get { return 40f; } }
-    protected override float CalmMax { get { return 80f; } }
 
     protected override void OnActiveStart()
     {
@@ -36,6 +37,8 @@ internal class WildGravityEvent : EventBehaviour
 
     protected override void Tick(EventPhase phase)
     {
+        Tint(Ambient, Fog);
+
         if (phase != EventPhase.Active)
             return;
 
